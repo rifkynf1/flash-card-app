@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS Flashcards App</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body
+    class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100 min-h-screen flex flex-col items-center justify-center p-4 font-sans transition-colors duration-300"
+  >
+    <div class="absolute top-4 right-4">
+      <button
+        id="btn-theme"
+        class="p-2 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 transition-colors focus:outline-none shadow-sm"
+      >
+        <svg
+          id="icon-sun"
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6 hidden"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+          />
+        </svg>
+        <svg
+          id="icon-moon"
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <div class="w-full max-w-lg">
+      <h1 class="text-3xl font-bold mb-6 text-gray-900 dark:text-white text-center">
+        Flash Cards
+      </h1>
+
+      <div class="mb-6">
+        <div
+          class="flex justify-between text-sm font-semibold mb-1 text-gray-600 dark:text-gray-400"
+        >
+          <span id="progress-text">0%</span>
+          <span id="count-text">1 of 5</span>
+        </div>
+        <div class="w-full bg-gray-300 dark:bg-gray-700 rounded-full h-4">
+          <div
+            id="progress-bar"
+            class="bg-indigo-500 h-4 rounded-full transition-all duration-300"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+
+      <div
+        id="flashcard"
+        class="bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/50 h-64 flex flex-col items-center justify-center p-8 text-center cursor-pointer border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-all duration-300"
+      >
+        <p
+          id="card-content"
+          class="text-xl font-medium text-gray-800 dark:text-gray-100 card-content"
+        >
+          Loading...
+        </p>
+        <p
+          id="card-label"
+          class="mt-4 text-xs text-gray-400 dark:text-gray-500 uppercase tracking-widest font-bold"
+        >
+          Question
+        </p>
+      </div>
+
+      <div class="flex items-center justify-between mt-6 select-none">
+        <button
+          id="btn-prev"
+          class="flex items-center space-x-2 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-semibold disabled:opacity-30 disabled:cursor-not-allowed transition"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M15 19l-7-7 7-7"
+            />
+          </svg>
+          <span>Previous</span>
+        </button>
+
+        <button
+          id="btn-flip"
+          class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline focus:outline-none"
+        >
+          <span id="flip-btn-text">Show Answer</span>
+        </button>
+
+        <button
+          id="btn-next"
+          class="flex items-center space-x-2 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-semibold disabled:opacity-30 disabled:cursor-not-allowed transition"
+        >
+          <span>Next</span>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5l7 7-7 7"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <footer class="mt-8 text-sm text-gray-500 dark:text-gray-400">
+      &copy;
+      <script>
+        document.write(new Date().getFullYear());
+      </script>
+      Made with ❤️ by Rifky Nurfaishal - JS Flashcards App
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

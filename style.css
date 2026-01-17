@@ -1,0 +1,18 @@
+/* Transisi halus untuk semua elemen penting */
+body,
+.bg-white,
+.bg-gray-800,
+.text-gray-800,
+.text-gray-100,
+.border-gray-200,
+.border-gray-700 {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Sedikit efek fade-in/out saat ganti soal */
+.card-content {
+  transition: opacity 0.15s ease-in-out;
+}
